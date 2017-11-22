@@ -1,0 +1,5 @@
+在原来的实现中，Zuul完成“事件-pipeline-任务”的匹配后，就可以调用Jenkins执行具体的任务开始实际的测试了。Jenkins用的是master/slave架构，一台master管理所有slave节点。但是Jenkins的设计初衷并不用于并行执行，它设计中某些点使用到了全局锁，因此在Jenkins的slave节点增加到一定数量后（大约100台），Jenkins的master节点就会出现问题而成为瓶颈。同时master节点是单点部署，无法完成HA等处理。为了扩展Jenkins而引入了Gearman。
+加入Gearman后，Zuul不再与Jenkins直接交互，而是提交执行任务的请求给Gearman服务器，由Gearman服务器完成任务的分发。测试节点通过注册到Gearman服务器，使得Gearman获知其可用，并被分配任务。如Jenkins Master节点通过Gearman的插件连接到Gearman服务器并获得任务。
+通过Gearman，CI测试架构具有了弹性：触发事件的可以不只是Zuul，而执行任务的可以不只是Jenkins。而通过多个Jenkins Master的部署，获得了HA功能。
+Gearman介绍
+Gearman是分布式队列系统，分发合适的任务到多台计算机上，以便快速完成大型任务。
