@@ -7,3 +7,8 @@ Nodepool需要外部ZooKeeper集群，Zuul调度程序需要能够在TCP端口21
 
 Nodepool启动程序和Zuul执行程序都需要能够与nodepool提供的主机通信。
 如果这些是在专用网络上，则Executors需要能够将流量路由到它们。
+
+
+https://github.com/Huxpro/huxpro.github.io
+
+https://shihai1991.github.io/
